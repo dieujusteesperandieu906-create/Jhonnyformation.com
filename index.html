@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michel Trading - Fòmasyon Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text: #ffffff;
+            --error: #ff4d4d;
+            --success: #2ecc71;
+        }
+
+        * { margin: 0; padding: 0; box-box: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .stats-bar {
+            background: rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        /* Grid de Formations */
+        .container {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .course-info { flex: 1; }
+        .course-title { font-weight: bold; font-size: 1.1rem; color: var(--primary); }
+        .course-desc { font-size: 0.85rem; color: #bbb; margin-top: 5px; }
+        .course-sales { font-size: 0.75rem; color: var(--success); margin-top: 5px; }
+
+        .course-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-download {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Modal / Case Code */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #222;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .whatsapp-link {
+            display: block;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .error-shake { animation: shake 0.3s ease-in-out; background-color: var(--error) !important; color: white; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #444;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--success);
+            transition: width 0.5s;
+        }
+
+        /* Témoignages */
+        .testimonials { padding: 20px; border-top: 1px solid #333; margin-top: 30px; }
+        .testimonial { font-style: italic; font-size: 0.9rem; margin-bottom: 15px; border-left: 3px solid var(--primary); padding-left: 10px; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Michel Trading</h1>
+    <div class="stats-bar">
+        <i class="fas fa-users"></i> Moun ki konekte kounya: <span id="live-users">2150</span>
+    </div>
+</header>
+
+<div class="container" id="course-list">
+    </div>
+
+<section class="testimonials">
+    <h3>Sa kliyan yo di :</h3>
+    <div class="testimonial">"Fòmasyon sa yo chanje jan m fè biznis sou WhatsApp. Mèsi anpil!" - Jean R.</div>
+    <div class="testimonial">"Peman an sekirize e m jwenn dokiman m yo touswit." - Marie L.</div>
+</section>
+
+<div id="codeModal" class="modal">
+    <div class="modal-content">
+        <p style="margin-bottom: 10px;">Pou jwenn dokiman sa :</p>
+        <a href="https://wa.me/50948487536?text=Bonjou%20Monsieur%20Michel,%20mwen%20bezwen%20kòd%204%20chif%20la" class="whatsapp-link">
+            kontakte monsieur Michel pouw genyen kod 4 chiffre sila
+        </a>
+        <input type="number" id="codeInput" placeholder="Antre kòd 4 chif la">
+        
+        <div class="progress-container" id="progContainer">
+            <p style="font-size: 0.8rem; margin-bottom: 5px;">Telechajman ap kòmanse (Rete 56hr)...</p>
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+        </div>
+        
+        <button onclick="closeModal()" style="margin-top: 20px; background: none; border: 1px solid #555; color: #777; padding: 5px 10px; border-radius: 5px;">Fèmen</button>
+    </div>
+</div>
+
+<script>
+    const courseList = document.getElementById('course-list');
+    const courses = [
+        "Lajan sou Alibaba", "Sekrè Facebook Ads", "SMM Panel Master", "Hacking Etik 101", 
+        "Lajan ak WhatsApp", "Monetizasyon Sit Web", "Sekirite Sistèm", "Vann sou Instagram",
+        "Dropshipping Ayiti", "Kreyasyon Kont PayPal", "Grafis sou Telefòn", "Montaj Videyo Pro",
+        "Trading pou Debitan", "Amazon FBA Gid", "ChatGPT pou Biznis", "E-commerce Estrateji",
+        "Crypto Currency", "Canva Mastery", "Marketing Digital", "Ogmante Follower",
+        "TikTok for Business", "Email Marketing", "Cyber Security", "Python on Mobile",
+        "Acode Web Dev", "Netlify Deployment", "Google Ads Pro", "Copywriting Kreyòl",
+        "Vann fòmasyon online", "Sourcing Lachin", "Importation USA", "Logistique Ayiti",
+        "Gestion Kliyan", "WhatsApp Business Pro", "Facebook Verification", "Sekrè Algoritm",
+        "Youtube Cashcow", "Freelancing", "Affiliate Marketing", "Mindset Siksè"
+    ];
+
+    // Génération des 40 formations
+    courses.forEach((name, index) => {
+        let randomSales = Math.floor(Math.random() * (7800 - 603 + 1)) + 603;
+        let typeIcon = index % 2 === 0 ? 'fa-file-pdf' : 'fa-video';
+        
+        const card = document.createElement('div');
+        card.className = 'course-card';
+        card.innerHTML = `
+            <div class="course-info">
+                <div class="course-title">${name}</div>
+                <div class="course-desc">Aprann tout sekrè pou w reyisi nan domèn sa.</div>
+                <div class="course-sales"><i class="fas fa-shopping-cart"></i> <span class="sale-count">${randomSales}</span> moun achte</div>
+            </div>
+            <div class="course-icons">
+                <i class="fas ${typeIcon}" style="color: ${typeIcon === 'fa-file-pdf' ? '#e74c3c' : '#3498db'}"></i>
+                <button class="btn-download" onclick="openModal()"><i class="fas fa-download"></i></button>
+            </div>
+        `;
+        courseList.appendChild(card);
+    });
+
+    // Gestion des compteurs
+    setInterval(() => {
+        // Live users (2150 to 4500 in 24h)
+        let live = document.getElementById('live-users');
+        let currentLive = parseInt(live.innerText);
+        if(currentLive < 4500) live.innerText = currentLive + Math.floor(Math.random() * 5);
+        
+        // Sales counter update
+        document.querySelectorAll('.sale-count').forEach(span => {
+            let count = parseInt(span.innerText);
+            if(count < 7800) span.innerText = count + (Math.random() > 0.9 ? 1 : 0);
+        });
+    }, 3000);
+
+    // Modal Logic
+    const modal = document.getElementById('codeModal');
+    const codeInput = document.getElementById('codeInput');
+
+    function openModal() { modal.style.display = 'flex'; }
+    function closeModal() { 
+        modal.style.display = 'none'; 
+        codeInput.value = ''; 
+        document.getElementById('progContainer').style.display = 'none';
+    }
+
+    codeInput.addEventListener('input', function() {
+        if(this.value.length === 4) {
+            if(this.value === "2030") {
+                this.style.backgroundColor = "var(--success)";
+                this.style.color = "white";
+                document.getElementById('progContainer').style.display = 'block';
+                setTimeout(() => { document.getElementById('progFill').style.width = "35%"; }, 500);
+            } else {
+                this.classList.add('error-shake');
+                setTimeout(() => {
+                    this.classList.remove('error-shake');
+                    this.value = '';
+                }, 600);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
